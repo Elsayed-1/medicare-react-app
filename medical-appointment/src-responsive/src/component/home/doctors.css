@@ -1,0 +1,66 @@
+
+
+.headDoctorshome{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 5px;
+}
+.headDoctorshome p{
+    color: blueviolet;
+    cursor: pointer;
+    /* border: 1px black solid; */
+    border-radius: 20px;
+    box-shadow: 0px 0px 5px ;
+    padding: 2px;
+    transition: all .3s ease;
+}
+.headDoctorshome p:hover{
+    transform: scale(1.01);
+}
+.carddoc{
+     margin: 30px 0px;
+}
+.Alldoctors{
+    display: flex;
+align-items: center;
+justify-content: center;
+}
+.onedoctor{
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 15px;
+padding: 5px;
+border: 1px rgba(0, 0, 0, 0.267) solid;
+border-radius: 20px;
+transition: all .3s ease;
+}
+
+.onedoctor:hover {
+  cursor: pointer;
+  transform: scale(1.01);
+}
+
+
+.imgdoc img{
+    
+    width:70px;
+    height: 70px;
+    object-fit: cover;
+    
+    border-radius: 50%;
+}
+
+.name{
+    display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+}
+ 
+
+.position p span{
+    font-size: 10px;
+    font-weight: 200;
+}
