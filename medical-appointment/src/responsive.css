@@ -1,0 +1,42 @@
+/* تعديلات التجاوب: الملف ده لازم يتحمّل بعد باقي ملفات الـ CSS */
+*, *::before, *::after { box-sizing: border-box; }
+img { max-width: 100%; }
+
+@media (max-width: 991px) {
+  .list-home ul { gap: 14px; }
+  .Footer_firstchild { flex-wrap: wrap; gap: 24px; }
+  .Footer_firstchild > div { flex: 1 1 40%; }
+  .log_content { width: 80%; }
+}
+
+@media (max-width: 767px) {
+  .container-fluid { flex-wrap: wrap; gap: 8px; padding: 10px; }
+  .list-home { order: 3; flex: 1 0 100%; overflow-x: auto; }
+  .list-home ul { width: max-content; margin: 0 auto; gap: 16px; padding: 4px; }
+  .list-home ul li a { font-size: 15px; white-space: nowrap; }
+  .hero-text { width: 100%; }
+  .hero-title { font-size: 28px; }
+  .hero-title br { display: none; }
+  .page { flex-direction: column; }
+  .page .filter-sec { width: 100%; }
+  .special-filter, .rating-filter { display: flex; flex-wrap: wrap; column-gap: 12px; }
+  .special-filter .special-filter { width: 100%; }
+  .doctorlist-doctors { max-height: none; overflow: visible; padding-right: 0; }
+  .booking .react-datepicker { font-size: .9rem; }
+}
+
+@media (max-width: 580px) {
+  .search-box { flex-direction: column; align-items: stretch; gap: 6px; }
+  .search-box .search-box-btn { padding: 10px; }
+  .one-doc { text-align: center; }
+  .data-doc { flex-direction: column; align-items: center; }
+  .rating_doc, .location_doc { display: block; }
+  .Footer_firstchild > div { flex-basis: 100%; }
+  .log { height: auto; min-height: 80vh; padding: 16px; }
+  .log_content { width: 100%; }
+  .doc-prof { flex-direction: column; text-align: center; }
+  .img-doc-prof img { width: min(250px, 100%); margin: 0; }
+  .data-doc-prof, .location { align-items: center; }
+  .profile { padding: 8px; }
+  .container-lg.profile .container-lg { padding-inline: 0; }
+}

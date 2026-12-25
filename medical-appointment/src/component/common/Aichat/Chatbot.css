@@ -1,31 +1,243 @@
-
-
-.chatbot   {
-   
-    width: 55px;
-    height: 55px; 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 40%;
-    position: fixed;
-    bottom: 15px;
-    right: 15px;
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* ظل ناعم */
+.chatbot {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 40%;
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
   cursor: pointer;
   transition: all 0.4s ease;
-background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);  
+  background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+  z-index: 1001;
 }
-.chatbot:hover{
-transform: scale(1.1) rotate(5deg); /* بيكبر سنة وبيميل بسيط */
+
+.chatbot:hover {
+  transform: scale(1.1) rotate(5deg);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
   background: linear-gradient(135deg, #1d4ed8 0%, #60a5fa 100%);
 }
-.chatbot .name_caht{
-    font-size: 28px;
-    font-weight: 700;
-    position: absolute;
-   font-family: "Playball", cursive;
-   color: white;
-   letter-spacing: 1px;
+
+.chatbot .name_caht {
+  font-size: 28px;
+  font-weight: 700;
+  position: absolute;
+  font-family: "Playball", cursive;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.chatpaper {
+  width: 400px;
+  max-width: calc(100vw - 30px);
+  height: 450px;
+  max-height: calc(100vh - 100px);
+  position: fixed;
+  bottom: 82px;
+  right: 15px;
+  z-index: 1000;
+  background-color: #ffffff;
+  border: 2px solid #0000005f;
+  border-radius: 20px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.headchat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+}
+
+.headchat p {
+  padding: 0;
+  margin: 0;
+}
+
+.headchat .headertext,
+.closeicon {
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.closeicon {
+  cursor: pointer;
+  border: 2px solid rgba(0, 0, 0, 0.241);
+  border-radius: 20px;
+  width: 40px;
+  text-align: center;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.closeicon:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+hr {
+  padding: 0;
+  margin: 4px auto;
+  width: 80%;
+  height: 2px;
+  border: none;
+  border-radius: 100px;
+  background-color: rgb(0, 0, 0);
+}
+
+.chatbody {
+  flex: 1;
+  width: 90%;
+  margin: 12px auto;
+  padding: 10px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid rgba(128, 128, 128, 0.336);
+  height: 300px;
+  overflow-y: auto;
+}
+.onemsg {
+  border: 2px solid transparent;
+  border-radius: 16px;
+  max-width: 80%;
+  width: fit-content;
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.5;
+
+  background-image:
+    linear-gradient(#ffffff, #ffffff),
+    linear-gradient(135deg, #1e40af, #3b82f6, #06b6d4);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  margin: 8px 0px;
+  padding: 5px;
+  border-radius: 10px;
+  background-color: rgba(0, 0, 0, 0.032);
+}
+.user-msg {
+  align-self: flex-end;
+  background-color: #dbeafe;
+  color: #1e3a8a;
+}
+
+.bot-msg {
+  align-self: flex-start;
+  background-color: #f1f5f9;
+  color: #1f2937;
+}
+.chatbody p {
+  padding: 0;
+  margin: 0;
+}
+.typing {
+  font-size: 13px;
+  color: #64748b;
+  animation: fade 1s infinite alternate;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0.4;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.sendsec {
+  display: flex;
+  align-items: center;
+  margin: 10px auto;
+  width: 90%;
+}
+
+.sendsec input {
+  flex: 1;
+  min-width: 0; /* مهم جداً مع flex: 1 عشان ميعملش overflow */
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 2px solid rgba(0, 0, 0, 0.207);
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.sendsec input:focus {
+  border-color: #2563eb;
+}
+
+.sendsec button {
+  width: 80px;
+  flex-shrink: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 2px solid rgba(0, 0, 0, 0.207);
+  background-color: #2563eb;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.sendsec button:hover {
+  background-color: #1d4ed8;
+}
+
+.sendsec button:active {
+  transform: scale(0.97);
+}
+
+
+/* Bot message formatting */
+
+.bot-msg p {
+  margin: 0 0 10px;
+  line-height: 1.7;
+}
+
+.bot-msg h1,
+.bot-msg h2,
+.bot-msg h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 12px 0 8px;
+}
+
+.bot-msg ul,
+.bot-msg ol {
+  padding-inline-start: 22px;
+  margin: 8px 0;
+}
+
+.bot-msg li {
+  margin: 5px 0;
+  line-height: 1.6;
+}
+
+.bot-msg strong {
+  font-weight: 700;
+}
+
+.bot-msg > :first-child {
+  margin-top: 0;
+}
+
+.bot-msg > :last-child {
+  margin-bottom: 0;
 }
